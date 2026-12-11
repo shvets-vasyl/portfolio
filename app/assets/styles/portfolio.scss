@@ -1,0 +1,532 @@
+html.portfolio-root {
+  --paper: #f1f0ec;
+  --grid: #cfccc4;
+  --ink: #121212;
+  --accent: #d4ff3a;
+  --card: #e2dfd7;
+  --cell: 14px;
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  font-size: 13px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--paper);
+    color: var(--ink);
+    font:
+      13px/1.5 "Fragment Mono",
+      ui-monospace,
+      monospace;
+  }
+
+  body.play {
+    touch-action: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html.portfolio-root:not([data-theme="light"]) {
+    --card: #1e1e1c;
+    --paper: #121212;
+    --grid: #2c2c2a;
+    --ink: #f1f0ec;
+    color-scheme: dark;
+  }
+}
+
+html.portfolio-root[data-theme="dark"] {
+  --card: #1e1e1c;
+  --paper: #121212;
+  --grid: #2c2c2a;
+  --ink: #f1f0ec;
+  color-scheme: dark;
+}
+
+html.portfolio-root ::selection {
+  color: #121212;
+  background: var(--accent);
+}
+
+.portfolio {
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    13px/1.5 "Fragment Mono",
+    ui-monospace,
+    monospace;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio *,
+.portfolio *::before,
+.portfolio *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio :focus {
+  outline: none;
+}
+
+.portfolio :focus-visible {
+  background: var(--accent);
+  color: #121212;
+}
+
+.portfolio button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 12px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll {
+  position: relative;
+  height: 100svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.5px);
+  background-size: var(--cell, 14px) var(--cell, 14px);
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.bar {
+  position: absolute;
+  left: clamp(16px, 4vw, 48px);
+  right: clamp(16px, 4vw, 48px);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.top {
+  top: 24px;
+  z-index: 45;
+}
+
+.bottom {
+  bottom: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.portfolio .cv {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sq {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--ink);
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.cv .sq {
+  margin-right: 8px;
+}
+
+.portfolio nav a {
+  position: relative;
+  display: inline-block;
+  margin-left: 14px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+.portfolio nav a.on,
+.portfolio nav a:hover {
+  opacity: 1;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.works-col {
+  position: absolute;
+  top: 72px;
+  bottom: 72px;
+  right: clamp(16px, 4vw, 48px);
+  z-index: 1;
+  width: min(30vw, 380px);
+  overflow: hidden;
+  visibility: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+}
+
+.works-col:active {
+  cursor: grabbing;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  will-change: transform;
+}
+
+.portfolio .card {
+  color: inherit;
+  text-decoration: none;
+  aspect-ratio: 4 / 5;
+  padding: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--card);
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.5px);
+  background-size: 12px 12px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portfolio .card:hover {
+  transform: scale(0.97);
+}
+
+.portfolio .card.inv {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.portfolio .card b {
+  font-weight: 400;
+  font-size: clamp(15px, 1.8vw, 24px);
+}
+
+.panel {
+  position: absolute;
+  top: 72px;
+  bottom: 72px;
+  right: clamp(16px, 4vw, 48px);
+  z-index: 1;
+  width: min(38vw, 460px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  visibility: hidden;
+}
+
+.skills-code {
+  margin: 0;
+  font: inherit;
+  font-size: clamp(8px, 1.15vw, 15px);
+  line-height: 1.9;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.skills-code::after {
+  content: "█";
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.portfolio .contact a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ink);
+  color: inherit;
+  text-decoration: none;
+  font-size: clamp(12px, 1.5vw, 20px);
+}
+
+.portfolio .contact a:last-child {
+  border-bottom: 1px solid var(--ink);
+}
+
+.ar {
+  font-style: normal;
+  display: inline-block;
+  padding: 2px 6px;
+  margin-left: 8px;
+  transition: background 0.2s;
+}
+
+.portfolio .contact a:hover .ar {
+  background: var(--accent);
+  color: #121212;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.portfolio .dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  display: block;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.portfolio .dots button.on {
+  background: var(--ink);
+}
+
+.portfolio .dots button:hover {
+  background: var(--accent);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+body.play .dots {
+  visibility: hidden;
+}
+
+.portfolio .theme {
+  margin-left: 18px;
+  padding: 0;
+}
+
+.portfolio .menu-btn {
+  display: none;
+  padding: 8px 0;
+}
+
+.menu {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 96px 24px calc(96px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  background: var(--paper);
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.portfolio .menu a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  font-size: clamp(24px, 8vw, 40px);
+  text-transform: uppercase;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.portfolio .menu a span {
+  font-size: 12px;
+  vertical-align: middle;
+  margin-right: 10px;
+  opacity: 0.55;
+}
+
+.menu-row {
+  display: flex;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.portfolio .menu-row a,
+.portfolio .menu-row button {
+  font-size: 14px;
+  border: 0;
+  padding: 0;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+}
+
+.gc {
+  display: inline-block;
+  width: 1ch;
+  height: 1.5em;
+  line-height: 1.5em;
+  overflow: hidden;
+  vertical-align: top;
+  text-align: center;
+  white-space: pre;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--paper);
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.loader-bars {
+  display: flex;
+  gap: 6px;
+}
+
+.loader-bars i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ink);
+  box-sizing: border-box;
+  display: block;
+}
+
+.loader-bars i.filled {
+  background: var(--ink);
+}
+
+.loader-progress {
+  letter-spacing: 0.1em;
+}
+
+.portfolio .enter {
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  padding: 14px 22px;
+  border: 1px solid var(--ink);
+}
+
+.portfolio .enter:hover {
+  background: var(--accent);
+  color: #121212;
+}
+
+.portfolio .mute {
+  font-size: 11px;
+  opacity: 0.55;
+  padding: 4px;
+}
+
+.portfolio .mute:hover {
+  opacity: 1;
+}
+
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  .panel,
+  .works-col {
+    left: 20px;
+    right: 20px;
+    width: auto;
+    top: auto;
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    height: 36svh;
+  }
+
+  .panel {
+    justify-content: flex-end;
+  }
+
+  .skills-code {
+    font-size: 12px;
+  }
+
+  .works-col {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .track {
+    flex-direction: row;
+    height: 100%;
+  }
+
+  .portfolio .card {
+    aspect-ratio: auto;
+    flex: 0 0 62vw;
+    height: 100%;
+  }
+
+  #btn,
+  .portfolio nav,
+  .portfolio .cv,
+  .portfolio .theme {
+    display: none;
+  }
+
+  .portfolio .menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-code::after {
+    animation: none;
+  }
+
+  .portfolio .card {
+    transition: none;
+  }
+}
