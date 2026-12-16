@@ -5,9 +5,9 @@ export interface PortfolioSection {
 }
 
 export interface WorkItem {
-  index: string
   title: string
-  stack: string
+  href: string
+  image: string
 }
 
 export interface ContactLink {
@@ -19,8 +19,7 @@ export interface ContactLink {
 
 export const SITE = {
   title: "Vasyl Shvets — Creative Dev",
-  description:
-    "Creative developer portfolio. Pixel headlines rearrange across intro, skills, selected works and contact.",
+  description: "Creative developer portfolio.",
   brand: "VASYL SHVETS — CREATIVE DEV",
   cvHref: "/cv/Vasyl_Shvets_CV.pdf",
   track: "/audio/i-could-use-a-boost.mp3",
@@ -34,12 +33,51 @@ export const SECTIONS: readonly PortfolioSection[] = [
 ]
 
 export const WORKS: readonly WorkItem[] = [
-  { index: "01", title: "[project one]", stack: "nuxt · gsap" },
-  { index: "02", title: "[project two]", stack: "webgl · three.js" },
-  { index: "03", title: "[project three]", stack: "vue · scrolltrigger" },
-  { index: "04", title: "[project four]", stack: "nuxt · lenis" },
-  { index: "05", title: "[project five]", stack: "gsap · splittext" },
-  { index: "06", title: "[project six]", stack: "canvas · motion" },
+  {
+    title: "Nabil Issa",
+    href: "https://nabilissa.com/",
+    image: "/images/work/nabil_issa_awwwards_cover_6098db66e1.png",
+  },
+  {
+    title: "HILIGHT",
+    href: "https://hilight.design/",
+    image: "/images/work/hilight_edd5ce12de.webp",
+  },
+  {
+    title: "YODEZEEN",
+    href: "https://yodezeen.com/",
+    image: "/images/work/yodezeen_1_aba36a0ce3.webp",
+  },
+  {
+    title: "DOGADOGA",
+    href: "https://dogadoga.agency/",
+    image: "/images/work/doggadogga.webp",
+  },
+  {
+    title: "BOTTEGA53",
+    href: "https://www.bottega53.com/",
+    image: "/images/work/bottega53_awwwards_cover_1600x1200_2a8a1f41ad.png",
+  },
+  {
+    title: "IF AN A-BOMB FALLS",
+    href: "https://if-an-a-bomb-falls.com/",
+    image: "/images/work/If_an_A_bomb_falls_725fda5980.webp",
+  },
+  {
+    title: "DIGITAL PRODUCER",
+    href: "https://13322566869.com/",
+    image: "/images/work/437664983_22f85cfd91.webp",
+  },
+  {
+    title: "TANYA TIMAL",
+    href: "https://tanyatimal.com/",
+    image: "/images/work/Timal_204d0b10c9.webp",
+  },
+  {
+    title: "JUNKINEERING",
+    href: "https://www.junkineering.io/",
+    image: "/images/work/Junkeenering_5d69d2baae.webp",
+  },
 ]
 
 export const SKILLS_SOURCE = `export default {
@@ -52,19 +90,19 @@ export const SKILLS_SOURCE = `export default {
 export const CONTACTS: readonly ContactLink[] = [
   {
     label: "telegram",
-    value: "@your_handle",
-    href: "https://t.me/your_handle",
+    value: "@frontvs",
+    href: "https://t.me/frontvs",
     external: true,
   },
   {
     label: "email",
-    value: "hello@your-domain.com",
-    href: "mailto:hello@your-domain.com",
+    value: "vasyl.shvets.chanel@gmail.com",
+    href: "mailto:vasyl.shvets.chanel@gmail.com",
   },
   {
     label: "whatsapp",
-    value: "+380 00 000 0000",
-    href: "https://wa.me/380000000000",
+    value: "+380 68 719 0606",
+    href: "https://wa.me/380687190606",
     external: true,
   },
 ]

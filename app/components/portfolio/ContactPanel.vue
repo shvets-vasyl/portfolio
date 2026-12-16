@@ -31,7 +31,7 @@ function setLabel(href: string, element: unknown) {
       @mouseenter="labels.get(link.href)?.scramble()"
     >
       <ScrambleText :ref="(el) => setLabel(link.href, el)" :text="link.label" />
-      <span>{{ link.value }}<i class="ar">↗</i></span>
+      <span class="contact-value">{{ link.value }}<i class="ar">↗</i></span>
     </a>
   </div>
 </template>

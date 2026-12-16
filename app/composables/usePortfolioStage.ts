@@ -79,6 +79,7 @@ export function usePortfolioStage(
   let ctx: CanvasRenderingContext2D | null = null
   let snakeFrame = 0
   let unlockCall: gsap.core.Tween | null = null
+  let motionToken = 0
   let resizeTimer = 0
   let touchStartY = 0
   let touchStartX = 0
@@ -251,14 +252,25 @@ export function usePortfolioStage(
     snakeFrame = requestAnimationFrame(frame)
   }
 
+  function cancelNavigation() {
+    motionToken += 1
+    unlockCall?.kill()
+    gsap.killTweensOf(motion)
+  }
+
   function startGame() {
     if (stage.mobile || !ctx) return
     const alreadyRunning = stage.snake !== null
+    cancelNavigation()
+    motion.progress = stage.at
+    motion.intro = 1
+    stage.busy = true
     const cols = Math.floor(window.innerWidth / stage.cell)
     const rows = Math.floor(window.innerHeight / stage.cell)
     stage.snake = createSnake(cols, rows)
-    panel.value = -1
+    document.body.classList.add("play")
     playing.value = true
+    panel.value = -1
     playLabel.value = "ESC — EXIT"
     publishScore()
     if (!alreadyRunning) snakeFrame = requestAnimationFrame(frame)
@@ -267,9 +279,11 @@ export function usePortfolioStage(
   function endGame() {
     const wasPlaying = stage.snake !== null
     stage.snake = null
+    document.body.classList.remove("play")
     playing.value = false
     playLabel.value = "▶ PLAY GAME"
     if (!wasPlaying) return
+    stage.busy = false
     stage.lastIndex = -1
     draw()
     panel.value = stage.at
@@ -286,6 +300,9 @@ export function usePortfolioStage(
     const section = SECTIONS[next]
     if (!section) return
 
+    const token = ++motionToken
+    unlockCall?.kill()
+    gsap.killTweensOf(motion)
     stage.busy = true
     const from = stage.at
     stage.at = next
@@ -294,7 +311,6 @@ export function usePortfolioStage(
 
     const reduced = prefersReducedMotion()
     const distance = Math.abs(next - from)
-    unlockCall?.kill()
     gsap.to(motion, {
       progress: next,
       duration: reduced ? 0.01 : Math.min(2.4, 1.1 + 0.4 * (distance - 1)),
@@ -303,9 +319,11 @@ export function usePortfolioStage(
       overwrite: "auto",
       onUpdate: draw,
       onComplete: () => {
+        if (token !== motionToken || stage.snake) return
         draw()
         panel.value = next
         unlockCall = gsap.delayedCall(reduced ? 0 : 0.45, () => {
+          if (token !== motionToken || stage.snake) return
           stage.busy = false
         })
       },
@@ -315,6 +333,7 @@ export function usePortfolioStage(
   function playIntro() {
     if (stage.entered) return
     stage.entered = true
+    const token = ++motionToken
     const reduced = prefersReducedMotion()
     gsap.to(motion, {
       intro: 1,
@@ -324,6 +343,7 @@ export function usePortfolioStage(
       overwrite: "auto",
       onUpdate: draw,
       onComplete: () => {
+        if (token !== motionToken || stage.snake) return
         stage.busy = false
         draw()
         panel.value = stage.at
@@ -352,7 +372,7 @@ export function usePortfolioStage(
     const maxLines = Math.max(
       ...SECTIONS.map((section) => section.text.split("\n").length)
     )
-    stage.mobile = width < 700 || width / height < 0.8
+    stage.mobile = window.matchMedia("(max-width: 1023px)").matches
     if (!stage.mobile && menuOpen?.value) menuOpen.value = false
     const fit = stage.mobile
       ? Math.min(
