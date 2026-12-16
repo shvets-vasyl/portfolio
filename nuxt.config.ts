@@ -71,7 +71,7 @@ export default defineNuxtConfig({
         { name: "twitter:description", content: SITE_DESCRIPTION },
         { name: "twitter:image", content: "/og.jpg" },
       ],
-      link: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
+      link: [{ rel: "icon", type: "image/png", href: "/fav.png" }],
     },
   },
 })
