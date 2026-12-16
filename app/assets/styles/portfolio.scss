@@ -293,7 +293,7 @@ html.portfolio-root ::selection {
 
 .portfolio .contact .contact-value {
   min-width: 0;
-  font-size: 0.82em;
+  font-size: clamp(#{rem(10)}, 1.23vw, #{rem(16)});
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -410,8 +410,8 @@ body.play .dots {
 .gc {
   display: inline-block;
   width: 1ch;
-  height: 1.5em;
-  line-height: 1.5em;
+  height: 1lh;
+  line-height: 1.5;
   overflow: hidden;
   vertical-align: top;
   text-align: center;
@@ -450,12 +450,12 @@ body.play .dots {
 }
 
 .loader-progress {
-  letter-spacing: 0.1em;
+  letter-spacing: rem(1.3);
 }
 
 .portfolio .enter {
   font-size: rem(15);
-  letter-spacing: 0.12em;
+  letter-spacing: rem(1.8);
   padding: rem(14) rem(22);
   border: rem(1) solid var(--ink);
 }
@@ -496,6 +496,8 @@ body.play .dots {
 
   .works-col {
     mask-image: none;
+    left: 0;
+    right: 0;
   }
 
   .track {
