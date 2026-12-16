@@ -270,6 +270,14 @@ html.portfolio-root ::selection {
   }
 }
 
+.portfolio .contact {
+  gap: 0;
+}
+
+.portfolio .contact > span {
+  margin-bottom: rem(18);
+}
+
 .portfolio .contact a {
   display: flex;
   justify-content: space-between;
@@ -487,14 +495,7 @@ body.play .dots {
   }
 
   .works-col {
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: none;
   }
 
   .track {

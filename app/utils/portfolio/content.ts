@@ -36,17 +36,17 @@ export const WORKS: readonly WorkItem[] = [
   {
     title: "Nabil Issa",
     href: "https://nabilissa.com/",
-    image: "/images/work/nabil_issa_awwwards_cover_6098db66e1.png",
+    image: "/images/work/nabil_issa.webp",
   },
   {
     title: "HILIGHT",
     href: "https://hilight.design/",
-    image: "/images/work/hilight_edd5ce12de.webp",
+    image: "/images/work/hilight_edd5ce12de_1.webp",
   },
   {
     title: "YODEZEEN",
     href: "https://yodezeen.com/",
-    image: "/images/work/yodezeen_1_aba36a0ce3.webp",
+    image: "/images/work/yodezeen.webp",
   },
   {
     title: "DOGADOGA",
@@ -56,27 +56,27 @@ export const WORKS: readonly WorkItem[] = [
   {
     title: "BOTTEGA53",
     href: "https://www.bottega53.com/",
-    image: "/images/work/bottega53_awwwards_cover_1600x1200_2a8a1f41ad.png",
+    image: "/images/work/bottega53.webp",
   },
   {
     title: "IF AN A-BOMB FALLS",
     href: "https://if-an-a-bomb-falls.com/",
-    image: "/images/work/If_an_A_bomb_falls_725fda5980.webp",
+    image: "/images/work/If_an_A_bomb_falls.webp",
   },
   {
     title: "DIGITAL PRODUCER",
     href: "https://13322566869.com/",
-    image: "/images/work/437664983_22f85cfd91.webp",
+    image: "/images/work/personal.webp",
   },
   {
     title: "TANYA TIMAL",
     href: "https://tanyatimal.com/",
-    image: "/images/work/Timal_204d0b10c9.webp",
+    image: "/images/work/Timal.webp",
   },
   {
     title: "JUNKINEERING",
     href: "https://www.junkineering.io/",
-    image: "/images/work/Junkeenering_5d69d2baae.webp",
+    image: "/images/work/Junkeenering.webp",
   },
 ]
 
